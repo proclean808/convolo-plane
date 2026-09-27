@@ -1,0 +1,18 @@
+{
+  "workflow_id": "bt-masked-call-alpha-beta-001",
+  "objective": "One observable Bluetooth handoff, voice both ways, no dialer.",
+  "family": "phone",
+  "executor_plan": [
+    {"step": 1, "executor": "Termux", "operation": "send", "input": "Alpha: echo payload > inbox/payload.txt", "expected_output": "file exists on Alpha"},
+    {"step": 2, "executor": "Termux", "operation": "obexctl send", "input": "send payload.txt to Beta MAC", "expected_output": "Beta receives file"},
+    {"step": 3, "executor": "Termux", "operation": "termux-tts-speak", "input": "speak received line on Beta", "expected_output": "owner hears Beta"},
+    {"step": 4, "executor": "Termux", "operation": "obexctl send", "input": "send reply.txt to Alpha MAC", "expected_output": "Alpha receives reply"}
+  ],
+  "requires_beta": true,
+  "destructive": false,
+  "approval_needed": false,
+  "first_phone_action": "On Alpha in Termux, run ~/convolo/phones/alpha/bt-send.sh",
+  "blockers": ["Beta MAC address not yet captured", "obexctl not confirmed installed on both phones"],
+  "dispatch_status": "READY",
+  "spoken_to_owner": "Tree is seeded. Run bt-send.sh on Alpha, then report what you see."
+}

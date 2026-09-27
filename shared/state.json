@@ -1,0 +1,7 @@
+{
+  "plane": "convolo",
+  "endpoint": "owner-mediated-relay",
+  "phones": {"alpha": "pending", "beta": "pending"},
+  "last_handoff": null,
+  "status": "SEEDING"
+}
